@@ -1,14 +1,27 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
-const NewsSchema = new mongoose.Schema({
+const newsSchema = new mongoose.Schema({
   title: String,
   description: String,
-  category: String,
   image: String,
+  category: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Category"
+  },
+  targetAudience: {
+    type: String,
+    enum: ["Student", "Teacher", "Both"],
+    required: true
+  },
+  status: {
+    type: String,
+    enum: ["Published", "Draft"],
+    default: "Published"
+  },
   date: {
     type: Date,
-    default: Date.now,
-  },
+    default: Date.now
+  }
 });
 
-module.exports = mongoose.model("News", NewsSchema);
+export default mongoose.model("News", newsSchema);

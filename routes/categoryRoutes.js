@@ -1,13 +1,19 @@
-const express = require("express");
-const router = express.Router();
-const {
-  createCategory,
+import express from "express";
+import {
+  addCategory,
   getCategories,
-  deleteCategory,
-} = require("../controllers/categoryController");
+  deleteCategory
+} from "../controllers/categoryController.js";
 
-router.post("/", createCategory);
+const router = express.Router();
+
+// POST: /api/categories
+router.post("/", addCategory);
+
+// GET: /api/categories
 router.get("/", getCategories);
+
+// DELETE: /api/categories/:id
 router.delete("/:id", deleteCategory);
 
-module.exports = router;
+export default router;

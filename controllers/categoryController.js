@@ -1,17 +1,42 @@
-const Category = require("../models/Category");
+import Category from "../models/Category.js";
 
-exports.createCategory = async (req, res) => {
-  const category = new Category(req.body);
-  await category.save();
-  res.json(category);
+// Add new category
+export const addCategory = async (req, res) => {
+  try {
+    const { name } = req.body;
+
+    const existing = await Category.findOne({ name });
+    if (existing) {
+      return res.status(400).json({ message: "Category already exists" });
+    }
+
+    const category = new Category({ name });
+    await category.save();
+
+    res.status(201).json({ message: "Category added successfully", category });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 };
 
-exports.getCategories = async (req, res) => {
-  const categories = await Category.find();
-  res.json(categories);
+// Get all categories
+export const getCategories = async (req, res) => {
+  try {
+    const categories = await Category.find().sort({ createdAt: -1 });
+    res.status(200).json(categories);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 };
 
-exports.deleteCategory = async (req, res) => {
-  await Category.findByIdAndDelete(req.params.id);
-  res.json({ message: "Category deleted" });
+// Delete category
+export const deleteCategory = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    await Category.findByIdAndDelete(id);
+    res.status(200).json({ message: "Category deleted successfully" });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 };

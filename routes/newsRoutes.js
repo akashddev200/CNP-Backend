@@ -1,18 +1,27 @@
-const express = require("express");
+import express from "express";
+import upload from "../config/multer.js";
+
+import {
+  createNews,
+  getAllNews,
+  getStudentNews,
+  getTeacherNews,
+  updateNews,
+  deleteNews
+} from "../controllers/newsController.js";
+
 const router = express.Router();
-const multer = require("multer");
-const { createNews, getAllNews, deleteNews } = require("../controllers/newsController");
 
-const storage = multer.diskStorage({
-  destination: "uploads/",
-  filename: (req, file, cb) => {
-    cb(null, Date.now() + "_" + file.originalname);
-  },
-});
-const upload = multer({ storage });
-
+// ADMIN ROUTES
 router.post("/", upload.single("image"), createNews);
-router.get("/", getAllNews);
+router.get("/all", getAllNews);
+router.put("/:id", upload.single("image"), updateNews);
 router.delete("/:id", deleteNews);
 
-module.exports = router;
+// STUDENT ROUTE
+router.get("/student", getStudentNews);
+
+// TEACHER ROUTE
+router.get("/teacher", getTeacherNews);
+
+export default router;
